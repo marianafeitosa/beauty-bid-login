@@ -7,7 +7,7 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- Spring Boot 3.x -->
+    <!-- Spring Boot -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -15,7 +15,11 @@
         <relativePath/>
     </parent>
 
+
+    <!-- ===================================================== -->
     <!-- Dados do projeto -->
+    <!-- ===================================================== -->
+
     <groupId>com.leilao</groupId>
     <artifactId>login-service</artifactId>
     <version>0.0.1-SNAPSHOT</version>
@@ -23,15 +27,28 @@
     <name>login-service</name>
 
     <description>
-        Serviço de autenticação do sistema de leilão de maquiagem
+        Serviço de autenticação do sistema Beauty Bid
     </description>
 
+
+    <!-- ===================================================== -->
+    <!-- Propriedades -->
+    <!-- ===================================================== -->
+
     <properties>
+
+        <!-- Java utilizado pelo projeto -->
         <java.version>17</java.version>
+
     </properties>
 
 
+    <!-- ===================================================== -->
+    <!-- Dependências -->
+    <!-- ===================================================== -->
+
     <dependencies>
+
 
         <!-- ================================================= -->
         <!-- API REST -->
@@ -75,7 +92,6 @@
 
         <!-- ================================================= -->
         <!-- BCrypt -->
-        <!-- Somente criptografia, sem Spring Security completo -->
         <!-- ================================================= -->
 
         <dependency>
@@ -130,13 +146,28 @@
 
         <plugins>
 
+            <!-- ============================================= -->
+            <!-- Spring Boot -->
+            <!-- ============================================= -->
+
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
 
+
+            <!-- ============================================= -->
+            <!-- GraalVM Native Image -->
+            <!-- ============================================= -->
+
+            <plugin>
+                <groupId>org.graalvm.buildtools</groupId>
+                <artifactId>native-maven-plugin</artifactId>
+            </plugin>
+
         </plugins>
 
     </build>
+
 
 </project>
