@@ -15,3 +15,6 @@ spring:
 
 jwt:
   secret: ${JWT_SECRET}
+
+cookie:
+  secure: ${COOKIE_SECURE:false}

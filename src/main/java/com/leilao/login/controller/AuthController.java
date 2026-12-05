@@ -12,6 +12,8 @@ import com.leilao.login.service.UsuarioService;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 
+import org.springframework.beans.factory.annotation.Value;
+
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 
@@ -26,6 +28,9 @@ public class AuthController {
     private final UsuarioService usuarioService;
 
     private final JwtService jwtService;
+
+    @Value("${cookie.secure:false}")
+    private boolean cookieSecure;
 
     public AuthController(
             UsuarioService usuarioService,
@@ -71,28 +76,17 @@ public class AuthController {
 
         ResponseCookie cookie =
                 ResponseCookie
-
                         .from(
                                 "AUTH_TOKEN",
                                 token
                         )
-
                         .httpOnly(true)
-
-                        /*
-                         * localhost usa HTTP.
-                         * Em produção/HTTPS seria true.
-                         */
-                        .secure(false)
-
+                        .secure(cookieSecure)
                         .sameSite("Lax")
-
                         .path("/")
-
                         .maxAge(
                                 Duration.ofHours(2)
                         )
-
                         .build();
 
         response.addHeader(
@@ -112,22 +106,15 @@ public class AuthController {
 
         ResponseCookie cookie =
                 ResponseCookie
-
                         .from(
                                 "AUTH_TOKEN",
                                 ""
                         )
-
                         .httpOnly(true)
-
-                        .secure(false)
-
+                        .secure(cookieSecure)
                         .sameSite("Lax")
-
                         .path("/")
-
                         .maxAge(0)
-
                         .build();
 
         response.addHeader(
